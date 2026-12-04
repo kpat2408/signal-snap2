@@ -1,0 +1,100 @@
+{# guides/5.html — student guide for Mission 5 (ages 10-12), included by mission.html.
+   AI CITATION: This file was generated with the help of Claude (an AI assistant
+   made by Anthropic), then reviewed, tested and edited by
+   Kyna Patel and Pragathi Kasani-Akula.
+   See the "AI disclosure" section of DESIGN.md for details. #}
+
+<section id="guide" aria-label="Mission guide">
+    <h2>&#129514; Mission 5: Out of Control</h2>
+
+    <h3>What's happening?</h3>
+    <p>When you scrape your knee, your body makes new skin cells to fix it. A cell makes new
+       cells by <strong>splitting</strong> into two.</p>
+    <p>A healthy cell only splits when it gets a <strong>grow signal</strong> that says
+       <em>"We need more cells here!"</em> When the cut is fixed, the signal stops, and so does
+       the splitting.</p>
+    <p>But sometimes a cell's recipe gets a small mistake, called a <strong>mutation</strong>.
+       If the mistake makes a switch get <strong>stuck ON</strong>, the cell keeps splitting
+       even with no signal. That's how many cancers start.</p>
+    <p class="goal"><strong>Your job:</strong> build a healthy cell, then add a mistake and see
+       what goes wrong.</p>
+
+    <h3>Meet the team</h3>
+    <ul class="characters">
+        <li><span class="dot-key signal"></span><strong>Grow signal</strong>: the message that says "make more cells."</li>
+        <li><span class="dot-key receptor"></span><strong>Grow doorbell</strong>: the doorbell for the grow signal.</li>
+        <li><span class="dot-key relay"></span><strong>Relay switch</strong>: passes the message on. It should switch back OFF when the signal is gone.</li>
+        <li><span class="dot-key switch"></span><strong>Split switch</strong>: gives the order to split.</li>
+    </ul>
+
+    <h3>New block: <code>&#9888;&#65039; ___ stuck ON</code></h3>
+    <p>Find it in <em>Experiments</em>. Put it under <code>when Go clicked</code>. That part
+       will stay ON no matter what. On the cell, it gets an orange ring.</p>
+
+    <h3>Build it step by step</h3>
+    <p class="hint-help">Part A is a healthy cell. Part B adds the mistake.</p>
+
+    <ol id="steps">
+        <li class="step" hidden>
+            <strong>Part A:</strong> <code>when Go clicked</code> &rarr; <code>send in grow signal</code>.
+        </li>
+        <li class="step" hidden>
+            Pass it down the chain: grow signal &rarr; grow doorbell &rarr; relay switch &rarr;
+            split switch. Use a <code>when ___ is ON</code> block for each step.
+        </li>
+        <li class="step" hidden>
+            <code>when split switch (MAP kinase) is ON</code> &rarr;
+            <code>cell will split into two cells</code>. Press Go. The cell should split!
+        </li>
+        <li class="step" hidden>
+            <strong>Part B:</strong> under <code>when Go clicked</code>, add
+            <code>&#9888;&#65039; relay switch (Ras) stuck ON</code>.
+            <p class="why">&#129504; This relay switch, called Ras, is one of the switches that most often gets stuck ON in real cancers.</p>
+        </li>
+        <li class="step" hidden>
+            Now take out <code>send in grow signal</code> and press Go. The cell still splits,
+            with no signal at all!
+        </li>
+    </ol>
+    <div class="hint-buttons">
+        <button id="next-step" type="button">&#128161; Show next step</button>
+        <button id="hide-steps" type="button">Hide steps</button>
+    </div>
+
+    <h3>Press Go! &#128994;</h3>
+    <p><strong>The app checks three things:</strong></p>
+    <ol>
+        <li>Healthy cell <em>with</em> a grow signal &rarr; splits &#9989;</li>
+        <li>Healthy cell <em>without</em> a grow signal &rarr; does <strong>not</strong> split &#9989;</li>
+        <li>Cell with a stuck switch and <em>no</em> grow signal &rarr; splits anyway &#9888;&#65039;</li>
+    </ol>
+    <p>So keep your healthy chain <em>and</em> add the stuck ON block.</p>
+
+    <h3>Stuck? &#128269;</h3>
+    <ul>
+        <li>Does your healthy cell split with no signal? Make sure nothing goes straight from
+            <code>when Go clicked</code> to a switch.</li>
+        <li>Is <code>stuck ON</code> snapped under <code>when Go clicked</code>?</li>
+        <li>If a switch in the middle is stuck ON, everything after it turns on too.</li>
+    </ul>
+
+    <h3>Try this! &#11088;</h3>
+    <ol>
+        <li>Make the grow doorbell stuck ON instead. What happens?</li>
+        <li>Make the split switch stuck ON. Does the grow signal even matter now?</li>
+        <li>Think like a scientist: if the relay switch is stuck ON, which part could a medicine
+            turn OFF to stop the splitting?</li>
+    </ol>
+
+    <h3>What you learned</h3>
+    <ul>
+        <li>Healthy cells only split when they get a grow signal.</li>
+        <li>A <strong>mutation</strong> can make a switch get stuck ON.</li>
+        <li>A stuck switch turns on everything after it, so the cell splits out of control.</li>
+    </ul>
+
+    <p class="did-you-know"><strong>Did you know?</strong> Your body is great at fixing
+       mistakes. It has repair crews that catch most of them, so almost all your cells work
+       just fine. Scientists tried for years to make a medicine that turns off a stuck Ras
+       switch. The first ones were approved in 2021.</p>
+</section>

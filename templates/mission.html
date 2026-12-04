@@ -1,0 +1,86 @@
+{#
+    mission.html — the page layout, used for ALL five missions.
+
+    This is a Jinja template: regular HTML plus "blanks" that Flask fills in.
+      {{ something }}        prints a value (e.g. the mission's question)
+      {% for ... %}          repeats a piece of HTML (e.g. the 1-5 buttons)
+      {% if ... %}           only includes HTML when something is true
+      {% include ... %}      pastes in another file (the mission's guide)
+    The values (mission, mission_id, mission_data, all_missions) come from the
+    mission() function in app.py.
+
+    Page layout:
+      header   title, the mission's question, and the 1-5 mission buttons
+      left     the block editor (Blockly draws everything in here)
+      right    the stage (Go/Stop, speech bubble, the cell, the message line)
+               and the mission guide underneath
+
+    AI CITATION: This file was generated with the help of Claude (an AI assistant
+    made by Anthropic), then reviewed, tested and edited by
+    Kyna Patel and Pragathi Kasani-Akula.
+    See the "AI disclosure" section of DESIGN.md for details.
+#}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Signal Snap: Mission {{ mission_id }}</title>
+    <!-- url_for builds the right address for files in the static/ folder -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <!-- Blockly (the block editor) loaded from a CDN, pinned to major version 11 -->
+    <script src="https://unpkg.com/blockly@11/blockly.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Signal Snap</h1>
+        <p class="mission">Mission {{ mission_id }}: {{ mission.question }}</p>
+        <!-- One button per mission; the current one is highlighted.
+             The loop makes one <a> link for every mission in MISSIONS. -->
+        <nav aria-label="Missions">
+            {% for id, m in all_missions.items() %}
+                <a href="{{ url_for('mission', mission_id=id) }}" title="{{ m.title }}"
+                   {% if id == mission_id %}class="current" aria-current="page"{% endif %}>{{ id }}</a>
+            {% endfor %}
+        </nav>
+    </header>
+
+    <main>
+        <!-- Left: Blockly draws its palette and script area inside this div -->
+        <section id="blockly-area" aria-label="Block editor"></section>
+
+        <!-- Right: the stage on top, the mission guide scrolling underneath -->
+        <aside id="side">
+            <section id="stage-area">
+                <!-- stage.js connects these two buttons to runScript and resetStage -->
+                <div class="controls">
+                    <button id="run" type="button" title="Run">&#9873; Go</button>
+                    <button id="stop" type="button" title="Stop">&#9632; Stop</button>
+                </div>
+                <!-- The "say" block's speech bubble (hidden until a say block runs) -->
+                <p id="bubble" hidden></p>
+                <!-- stage.js draws this mission's cell in here.
+                     viewBox="0 0 400 320" makes the drawing 400 wide and 320 tall,
+                     which is what the x and y numbers in missions.py are based on. -->
+                <svg id="stage" viewBox="0 0 400 320" role="img" aria-label="Animated cell"></svg>
+                <!-- The message line: "Now ON: ...", hints, and "You did it!" -->
+                <p id="status" role="status">Snap blocks together, then press Go!</p>
+            </section>
+
+            <!-- Paste in this mission's guide, e.g. templates/guides/3.html -->
+            {% include "guides/" ~ mission_id ~ ".html" %}
+        </aside>
+    </main>
+
+    <script>
+        // Hand this mission's data from Python to JavaScript.
+        // tojson turns the Python dictionary into JavaScript, so blocks.js and
+        // stage.js can use MISSION.parts, MISSION.blocks and so on.
+        const MISSION = {{ mission_data | tojson }};
+    </script>
+    <!-- Load our scripts. Order matters: stage.js uses scriptToRules from blocks.js. -->
+    <script src="{{ url_for('static', filename='blocks.js') }}"></script>
+    <script src="{{ url_for('static', filename='stage.js') }}"></script>
+    <script src="{{ url_for('static', filename='guide.js') }}"></script>
+</body>
+</html>

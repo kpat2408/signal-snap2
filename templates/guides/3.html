@@ -1,0 +1,93 @@
+{# guides/3.html — student guide for Mission 3 (ages 10-12), included by mission.html.
+   AI CITATION: This file was generated with the help of Claude (an AI assistant
+   made by Anthropic), then reviewed, tested and edited by
+   Kyna Patel and Pragathi Kasani-Akula.
+   See the "AI disclosure" section of DESIGN.md for details. #}
+
+<section id="guide" aria-label="Mission guide">
+    <h2>&#128138; Mission 3: Calm Down</h2>
+
+    <h3>What's happening?</h3>
+    <p>In Mission 1, adrenaline made the heart race. That's helpful when a dog surprises you.
+       But some people's hearts work too hard <em>all the time</em>, and that's not healthy.</p>
+    <p>Doctors can give them a medicine called a <strong>beta blocker</strong>. It plugs the
+       cell's doorbell, so adrenaline can't ring it.</p>
+    <p class="goal"><strong>Your job:</strong> build the adrenaline chain again, then add the
+       medicine so the heart stays calm.</p>
+
+    <h3>Meet the team</h3>
+    <ul class="characters">
+        <li><span class="dot-key signal"></span><strong>Adrenaline</strong>: the alarm signal from Mission 1.</li>
+        <li><span class="dot-key blocker"></span><strong>Medicine</strong>: plugs up the doorbell.</li>
+        <li><span class="dot-key receptor"></span><strong>Doorbell</strong>, <span class="dot-key relay"></span><strong>helper</strong>,
+            <span class="dot-key messenger"></span><strong>messengers</strong> and <span class="dot-key switch"></span><strong>on switch</strong>:
+            the same team as Mission 1.</li>
+    </ul>
+
+    <h3>New block: <code>___ turns OFF</code></h3>
+    <p>Find it in <em>Cell parts</em>. Put it under a <code>when ___ is ON</code> block:</p>
+    <p><code>when medicine is ON</code> &rarr; <code>doorbell turns OFF</code></p>
+    <p>That means: <em>while the medicine is here, the doorbell stays OFF.</em> A part that's
+       being kept OFF shows a &#9940;. (The <code>&#128683; block</code> block does the same thing.)</p>
+    <p class="big-idea"><strong>Big idea:</strong> lots of medicines work by turning OFF one
+       step in a chain. Stop one step, and everything after it stops too.</p>
+
+    <h3>Build it step by step</h3>
+    <p class="hint-help">Stuck? Press the button for the next step.</p>
+
+    <ol id="steps">
+        <li class="step" hidden>
+            Build the Mission 1 chain again: <code>when Go clicked</code> &rarr;
+            <code>send in adrenaline</code>, then adrenaline &rarr; doorbell &rarr; helper &rarr;
+            <code>make 10 messengers (cAMP)</code> &rarr; on switch &rarr;
+            <code>cell will make the heart beat faster</code>.
+        </li>
+        <li class="step" hidden>
+            Press Go. The heart should race. Good! Now you know the chain works.
+        </li>
+        <li class="step" hidden>
+            Under <code>when Go clicked</code>, add one more block:
+            <code>send in medicine (beta blocker)</code>.
+        </li>
+        <li class="step" hidden>
+            Drag out <code>when medicine (beta blocker) is ON</code>. Snap
+            <code>doorbell (receptor) turns OFF</code> under it.
+            <p class="why">&#129504; The medicine sits in the doorbell, so adrenaline can't ring it.</p>
+        </li>
+    </ol>
+    <div class="hint-buttons">
+        <button id="next-step" type="button">&#128161; Show next step</button>
+        <button id="hide-steps" type="button">Hide steps</button>
+    </div>
+
+    <h3>Press Go! &#128994;</h3>
+    <p>Adrenaline and the medicine both light up. But the doorbell stays gray with a &#9940;,
+       nothing after it turns on, and the heart stays calm.</p>
+    <p><strong>The app checks two things:</strong> with no medicine, the heart races. With the
+       medicine, it stays calm. So keep the whole chain!</p>
+
+    <h3>Stuck? &#128269;</h3>
+    <ul>
+        <li>Did you put <code>send in medicine</code> under <code>when Go clicked</code>?</li>
+        <li>Is <code>turns OFF</code> under <code>when medicine is ON</code>?</li>
+        <li>Which part does the medicine plug up? (Hint: ding dong!)</li>
+    </ul>
+
+    <h3>Try this! &#11088;</h3>
+    <ol>
+        <li>What if the medicine turned off the helper instead? Would the heart still be calm?</li>
+        <li>Take out <code>send in medicine</code> and press Go. What changes?</li>
+        <li>Make the cell <code>&#128172; say</code> "Ahh, calm!" when the medicine is ON.</li>
+    </ol>
+
+    <h3>What you learned</h3>
+    <ul>
+        <li>Medicines can work by turning OFF one step in a chain.</li>
+        <li>Turn off one step, and everything after it stops.</li>
+        <li>Scientists test things <em>with</em> and <em>without</em> a medicine to see what it really does.</li>
+    </ul>
+
+    <p class="did-you-know"><strong>Did you know?</strong> "Beta" comes from the doorbell's real
+       name: a <em>beta receptor</em>. Doctors use beta blockers to help people with high blood
+       pressure and some heart problems.</p>
+</section>

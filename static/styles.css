@@ -1,0 +1,221 @@
+/* styles.css — how everything looks: layout, colors, sizes.
+
+   HOW CSS WORKS (quick version)
+   Each rule says WHICH elements to style, then HOW:
+       selector { property: value; }
+   Selectors used here:
+       header        every <header> element
+       #stage        the element with id="stage"
+       .on           every element with class="on"
+       .part.on      elements that have BOTH classes, "part" and "on"
+       .part .body   a "body" element INSIDE a "part" element
+   Units: px = pixels; rem = the page's normal text size (1.1rem is a bit bigger).
+
+   THE ANIMATION TRICK
+   stage.js never colors anything itself. It only adds or removes classes like
+   "on", "broken" or "blocked". The rules in the "Stage" section below decide
+   what each class looks like. Gray is the default; "on" fills in the color.
+
+   SECTIONS:  Header and mission buttons / Layout / Stage / Mission guide
+
+   AI CITATION: This file was generated with the help of Claude (an AI assistant
+   made by Anthropic), then reviewed, tested and edited by
+   Kyna Patel and Pragathi Kasani-Akula.
+   See the "AI disclosure" section of DESIGN.md for details. */
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: #f7f6f2;
+    color: #222;
+}
+
+/* ---- Header and mission buttons ---- */
+header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem 1rem;
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+}
+header h1 { margin: 0; font-size: 1.4rem; }
+.mission { margin: 0; color: #555; }
+
+nav { margin-left: auto; display: flex; gap: 0.35rem; }
+nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    border: 1px solid #bbb;
+    color: #444;
+    text-decoration: none;
+    font-weight: 500;
+}
+nav a:hover { background: #f1efe8; }
+nav a.current { background: #534ab7; border-color: #534ab7; color: #fff; }
+
+/* ---- Layout ----
+   The page is a "grid" with two columns: the block editor takes the leftover
+   space (1fr) and the right column is 440px wide. */
+main {
+    display: grid;
+    grid-template-columns: 1fr 440px;
+    gap: 1rem;
+    padding: 1rem;
+    height: calc(100vh - 60px);
+}
+
+#blockly-area {
+    height: 100%;
+    min-height: 400px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+/* The right column scrolls on its own so the guide never pushes the editor off screen. */
+#side {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    overflow-y: auto;
+}
+
+#stage-area {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 0.75rem;
+}
+
+.controls { display: flex; gap: 0.5rem; margin-bottom: 0.5rem; }
+.controls button {
+    font-size: 1rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid #bbb;
+    background: #fff;
+    cursor: pointer;
+}
+#run { border-color: #3b6d11; color: #3b6d11; }
+#stop { border-color: #a32d2d; color: #a32d2d; }
+
+/* ---- Stage ----
+   The speech bubble, the cell drawing, and all the part states. */
+/* Speech bubble for the "say" block: sits above the cell, with a little tail. */
+#bubble {
+    position: relative;
+    margin: 0 0 0.5rem;
+    padding: 0.4rem 0.75rem;
+    background: #fff;
+    border: 2px solid #534ab7;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #26215c;
+    width: fit-content;
+    max-width: 100%;
+}
+#bubble::after {
+    content: "";
+    position: absolute;
+    left: 24px;
+    bottom: -9px;
+    border: 8px solid transparent;
+    border-top-color: #534ab7;
+    border-bottom: 0;
+}
+#bubble[hidden] { display: none; }
+#membrane { transition: fill 0.4s; }
+#stage { width: 100%; height: auto; }
+#stage text { font-size: 13px; fill: #555; }
+
+/* Every part starts gray. When stage.js adds "on", it fills in with the part's
+   own color, which stage.js stored in the --on-color variable.
+   "transition" makes the color fade in over 0.3 seconds instead of snapping. */
+.part .body, .part .dot { fill: #d3d1c7; transition: fill 0.3s; }
+.part.on .body, .part .dot { fill: var(--on-color); }
+
+/* Mutations and blockers: the red X and stop sign are always drawn, but
+   hidden (display: none) until the part gets the "broken" or "blocked" class. */
+.part .cross { display: none; }
+.part.broken .cross { display: inline; }
+.part .cross line { stroke: #a32d2d; stroke-width: 4; stroke-linecap: round; }
+.part.broken .body { fill: #b4b2a9; }
+.part.stuck .body { stroke: #ef9f27; stroke-width: 4; }
+.part .stop-sign { display: none; }
+.part.blocked .stop-sign { display: inline; }
+
+/* Outputs stay hidden until they happen. */
+.output { opacity: 0; transition: opacity 0.4s; }
+.output.on { opacity: 1; }
+#stage .icon { font-size: 28px; }
+.output.beat.on .icon { animation: beat 0.4s infinite; }
+@keyframes beat { 50% { transform: scale(1.25); } }
+
+#status { min-height: 1.5em; font-size: 0.95rem; line-height: 1.4; }
+#status.passed { color: #27500a; }
+#status.hint { color: #633806; }
+.next-link {
+    display: inline-block;
+    margin-top: 0.35rem;
+    font-weight: 600;
+    color: #534ab7;
+}
+
+/* ---- Mission guide ----
+   Everything in templates/guides/*.html. Change sizes and colors here to
+   restyle all five guides at once. */
+#guide {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    line-height: 1.5;
+    font-size: 0.95rem;
+}
+#guide h2 { font-size: 1.2rem; margin: 0.25rem 0 0.5rem; }
+#guide h3 { font-size: 1.05rem; margin: 1.1rem 0 0.3rem; }
+#guide code {
+    background: #f1efe8;
+    border-radius: 4px;
+    padding: 0 4px;
+    font-size: 0.9em;
+    white-space: nowrap;   /* keep each block name on one line */
+}
+.goal, .big-idea { background: #eeedfe; border-radius: 6px; padding: 0.5rem 0.7rem; }
+.did-you-know { background: #faeeda; border-radius: 6px; padding: 0.5rem 0.7rem; }
+
+.characters { list-style: none; padding-left: 0; }
+.characters li { margin: 0.35rem 0; }
+/* Colour dots match the stage colours, so students can spot each character. */
+.dot-key { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; }
+.signal    { background: #7f77dd; }
+.receptor  { background: #1d9e75; border-radius: 3px; }
+.relay     { background: #378add; }
+.messenger { background: #ef9f27; }
+.switch    { background: #d4537e; }
+.blocker   { background: #e24b4a; }
+.gene      { background: #639922; border-radius: 3px; }
+
+.hint-help { color: #555; font-style: italic; }
+#steps .step { margin-bottom: 0.6rem; }
+.why { margin: 0.25rem 0 0; color: #444; font-size: 0.9rem; }
+.hint-buttons { display: flex; gap: 0.5rem; }
+.hint-buttons button {
+    font-size: 0.95rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid #ba7517;
+    background: #fff;
+    color: #854f0b;
+    cursor: pointer;
+}
+.hint-buttons button:disabled { opacity: 0.6; cursor: default; }
+#hide-steps { border-color: #bbb; color: #555; }

@@ -1,0 +1,94 @@
+{# guides/4.html — student guide for Mission 4 (ages 10-12), included by mission.html.
+   AI CITATION: This file was generated with the help of Claude (an AI assistant
+   made by Anthropic), then reviewed, tested and edited by
+   Kyna Patel and Pragathi Kasani-Akula.
+   See the "AI disclosure" section of DESIGN.md for details. #}
+
+<section id="guide" aria-label="Mission guide">
+    <h2>&#129440; Mission 4: The Milk Sugar Switch</h2>
+
+    <h3>What's happening?</h3>
+    <p>Bacteria are tiny living things, much too small to see. Lots of them live in your gut
+       (most are harmless or even helpful!). They eat the sugars from your food.</p>
+    <p>To eat <strong>milk sugar</strong>, a bacterium needs a tool called a <strong>sugar
+       cutter</strong>. But making tools takes energy. It would be a waste to make one when
+       there's no milk sugar around!</p>
+    <p class="goal"><strong>Your job:</strong> make the bacterium build its sugar cutter
+       <em>only</em> when milk sugar shows up.</p>
+
+    <h3>Meet the team</h3>
+    <ul class="characters">
+        <li><span class="dot-key signal"></span><strong>Milk sugar</strong>: food that shows up when you drink milk.</li>
+        <li><span class="dot-key gene"></span><strong>Recipe</strong>: the instructions for making the sugar cutter. Scientists call it a <em>gene</em>.</li>
+        <li><span class="dot-key blocker"></span><strong>Lock</strong>: sits on the recipe so nobody can read it.</li>
+        <li><span class="dot-key switch"></span><strong>Sugar cutter</strong>: the tool that chops up milk sugar. Scientists call it an <em>enzyme</em>.</li>
+    </ul>
+
+    <h3>Something new: parts that start ON</h3>
+    <p>The lock and the recipe are <strong>already ON</strong> before you press Go. You don't
+       need to turn them on. Your job is to decide what turns them <strong>OFF</strong>.</p>
+    <p class="big-idea"><strong>Big idea:</strong> sometimes a signal works by turning off a
+       blocker. Milk sugar pulls the lock off the recipe, and then the recipe gets used.</p>
+
+    <h3>Build it step by step</h3>
+    <p class="hint-help">This one is a puzzle! Try it first, then use hints if you need them.</p>
+
+    <ol id="steps">
+        <li class="step" hidden>
+            <code>when Go clicked</code> &rarr; <code>send in milk sugar (lactose)</code>.
+        </li>
+        <li class="step" hidden>
+            <code>when lock (repressor) is ON</code> &rarr; <code>recipe (lac gene) turns OFF</code>.
+            <p class="why">&#129504; While the lock sits on the recipe, nobody can read it, so no sugar cutter gets made.</p>
+        </li>
+        <li class="step" hidden>
+            <code>when milk sugar (lactose) is ON</code> &rarr; <code>lock (repressor) turns OFF</code>.
+            <p class="why">&#129504; Milk sugar grabs the lock and pulls it off. Now the recipe is free!</p>
+        </li>
+        <li class="step" hidden>
+            <code>when recipe (lac gene) is ON</code> &rarr; <code>sugar cutter (enzyme) turns ON</code>.
+            <p class="why">&#129504; The cell reads the recipe and builds the sugar cutter.</p>
+        </li>
+        <li class="step" hidden>
+            <code>when sugar cutter (enzyme) is ON</code> &rarr; <code>cell will eat the milk sugar</code>.
+        </li>
+    </ol>
+    <div class="hint-buttons">
+        <button id="next-step" type="button">&#128161; Show next step</button>
+        <button id="hide-steps" type="button">Hide steps</button>
+    </div>
+
+    <h3>Press Go! &#128994;</h3>
+    <p>At first, the lock is red and the recipe is gray with a &#9940;. Then milk sugar
+       arrives. The lock turns gray, the recipe turns green, the sugar cutter turns pink,
+       and the bacterium eats &#127869;&#65039;</p>
+    <p><strong>The app checks two things:</strong> with milk sugar, the bacterium eats it. With
+       no milk sugar, it makes <em>no</em> sugar cutter. Try it: take out
+       <code>send in milk sugar</code> and press Go. Nothing should happen!</p>
+
+    <h3>Stuck? &#128269;</h3>
+    <ul>
+        <li>Sugar cutter made with no milk sugar? Nothing is locking the recipe.</li>
+        <li>Nothing happens even with milk sugar? The lock never comes off. What should milk sugar turn off?</li>
+        <li><code>turns OFF</code> goes under a <code>when ___ is ON</code> block.</li>
+    </ul>
+
+    <h3>Try this! &#11088;</h3>
+    <ol>
+        <li>Add <code>&#128295; break lock (repressor)</code> under <code>when Go clicked</code>,
+            and take out the milk sugar. What happens? Why is that wasteful?</li>
+        <li>Add <code>&#128266; play sound pop</code> when the sugar cutter turns ON.</li>
+    </ol>
+
+    <h3>What you learned</h3>
+    <ul>
+        <li>Cells can turn recipes (genes) ON and OFF.</li>
+        <li>A lock can keep a recipe OFF, and a signal can take the lock away.</li>
+        <li>Making things only when they're needed saves energy.</li>
+    </ul>
+
+    <p class="did-you-know"><strong>Did you know?</strong> This switch is called the
+       <em>lac operon</em>. Two scientists, François Jacob and Jacques Monod, figured it out and
+       shared a Nobel Prize for it in 1965. (In real bacteria, a slightly changed form of milk
+       sugar is what pulls the lock off.)</p>
+</section>

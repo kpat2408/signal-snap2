@@ -1,0 +1,89 @@
+{# guides/2.html — student guide for Mission 2 (ages 10-12), included by mission.html.
+   AI CITATION: This file was generated with the help of Claude (an AI assistant
+   made by Anthropic), then reviewed, tested and edited by
+   Kyna Patel and Pragathi Kasani-Akula.
+   See the "AI disclosure" section of DESIGN.md for details. #}
+
+<section id="guide" aria-label="Mission guide">
+    <h2>&#127837; Mission 2: Sugar Rush</h2>
+
+    <h3>What's happening?</h3>
+    <p>You just ate a big bowl of pasta. Your body turns it into sugar, and the sugar goes into
+       your blood. Sugar is fuel! But your cells can only use it once it gets <strong>inside</strong> them.</p>
+    <p>So an organ called the pancreas sends out a signal called <strong>insulin</strong>.
+       Insulin tells your cells: <em>"Open up and let the sugar in!"</em></p>
+    <p class="goal"><strong>Your job:</strong> help a muscle cell hear insulin and pull sugar in.</p>
+
+    <h3>Meet the team</h3>
+    <ul class="characters">
+        <li><span class="dot-key signal"></span><strong>Insulin</strong>: the "let sugar in" signal.</li>
+        <li><span class="dot-key receptor"></span><strong>Insulin doorbell</strong>: a doorbell that only insulin can ring.</li>
+        <li><span class="dot-key relay"></span><strong>Helper</strong>: passes the news inside the cell.</li>
+        <li><span class="dot-key switch"></span><strong>On switch</strong>: gives the order.</li>
+        <li><span class="dot-key gene"></span><strong>Sugar door</strong>: a door that lets sugar in. The cell keeps it tucked away until it's needed.</li>
+    </ul>
+    <p class="big-idea"><strong>Big idea:</strong> different signals have different doorbells
+       and helpers, but the plan is the same: <em>signal &rarr; doorbell &rarr; helper &rarr;
+       switch &rarr; the cell does something</em>.</p>
+
+    <h3>Build it step by step</h3>
+    <p class="hint-help">You built a chain in Mission 1. Can you do this one with no hints?</p>
+
+    <ol id="steps">
+        <li class="step" hidden>
+            <code>when Go clicked</code> &rarr; <code>send in insulin</code>.
+            <p class="why">&#129504; Pressing Go is like finishing your meal.</p>
+        </li>
+        <li class="step" hidden>
+            <code>when insulin is ON</code> &rarr; <code>insulin doorbell (receptor) turns ON</code>.
+            <p class="why">&#129504; Only insulin fits this doorbell, like a key that only fits one lock.</p>
+        </li>
+        <li class="step" hidden>
+            <code>when insulin doorbell (receptor) is ON</code> &rarr; <code>helper (IRS) turns ON</code>.
+        </li>
+        <li class="step" hidden>
+            <code>when helper (IRS) is ON</code> &rarr; <code>on switch (Akt) turns ON</code>.
+        </li>
+        <li class="step" hidden>
+            <code>when on switch (Akt) is ON</code> &rarr; <code>sugar door (GLUT4) turns ON</code>.
+            <p class="why">&#129504; The switch sends the sugar doors up to the cell's surface, where they open.</p>
+        </li>
+        <li class="step" hidden>
+            <code>when sugar door (GLUT4) is ON</code> &rarr; <code>cell will pull sugar in from the blood</code>.
+        </li>
+    </ol>
+    <div class="hint-buttons">
+        <button id="next-step" type="button">&#128161; Show next step</button>
+        <button id="hide-steps" type="button">Hide steps</button>
+    </div>
+
+    <h3>Press Go! &#128994;</h3>
+    <p>Watch the message travel down to the sugar door at the bottom of the cell. Then the
+       sugar comes in &#127852;</p>
+
+    <h3>Stuck? &#128269;</h3>
+    <ul>
+        <li>Read the hint under the cell. It tells you where the message stopped.</li>
+        <li>Each <code>when ___ is ON</code> block should turn on the <strong>next</strong> team member.</li>
+        <li>No messenger dots this time. Not every chain uses them!</li>
+    </ul>
+
+    <h3>Try this! &#11088;</h3>
+    <ol>
+        <li>How is this chain like Mission 1? How is it different?</li>
+        <li>Add <code>&#128295; break sugar door (GLUT4)</code> under <code>when Go clicked</code>.
+            Insulin is there, so why can't the sugar get in?</li>
+        <li>Add <code>&#127912; cell turns pink</code> when the sugar comes in, so you can see it work.</li>
+    </ol>
+
+    <h3>What you learned</h3>
+    <ul>
+        <li>Insulin tells cells to take sugar out of the blood.</li>
+        <li>Each signal has its own doorbell and helpers.</li>
+        <li>A cell can answer a signal by <strong>moving</strong> something, like sending doors to its surface.</li>
+    </ul>
+
+    <p class="did-you-know"><strong>Did you know?</strong> People with diabetes have trouble with
+       this chain. In type 1 diabetes, the body can't make enough insulin. In type 2 diabetes,
+       cells don't listen to insulin very well. Either way, too much sugar stays in the blood.</p>
+</section>

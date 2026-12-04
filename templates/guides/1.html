@@ -1,0 +1,96 @@
+{# guides/1.html — student guide for Mission 1 (ages 10-12), included by mission.html.
+   AI CITATION: This file was generated with the help of Claude (an AI assistant
+   made by Anthropic), then reviewed, tested and edited by
+   Kyna Patel and Pragathi Kasani-Akula.
+   See the "AI disclosure" section of DESIGN.md for details. #}
+
+<section id="guide" aria-label="Mission guide">
+    <h2>&#129728; Mission 1: The Scary Surprise</h2>
+
+    <h3>What's happening?</h3>
+    <p>A big dog jumps out and barks at you! In less than a second, your heart starts pounding.</p>
+    <p>That's because your body sends out a chemical called <strong>adrenaline</strong>. But
+       adrenaline can't get inside your cells. So how does it tell them what to do?</p>
+    <p class="goal"><strong>Your job:</strong> pass adrenaline's message into the cell and
+       make the heart race.</p>
+
+    <h3>Meet the team</h3>
+    <ul class="characters">
+        <li><span class="dot-key signal"></span><strong>Adrenaline</strong>: the alarm signal. It stays outside the cell.</li>
+        <li><span class="dot-key receptor"></span><strong>Doorbell</strong>: sits in the cell's outer skin. Adrenaline rings it.</li>
+        <li><span class="dot-key relay"></span><strong>Helper</strong>: hears the doorbell and passes the news on.</li>
+        <li><span class="dot-key messenger"></span><strong>Messengers</strong>: lots of tiny runners that spread the news.</li>
+        <li><span class="dot-key switch"></span><strong>On switch</strong>: tells the cell to get to work.</li>
+    </ul>
+    <p class="big-idea"><strong>Big idea:</strong> it's like a game of telephone. Each team member
+       turns ON the next one. Scientists call this chain a <strong>signal pathway</strong>.</p>
+
+    <h3>Build it step by step</h3>
+    <p>A <strong>"when"</strong> block means: <em>when this happens, do the blocks under me.</em></p>
+    <p class="hint-help">Try it on your own first! Stuck? Press the button for one step at a time.</p>
+
+    <ol id="steps">
+        <li class="step" hidden>
+            From <em>Events</em>, drag out <code>when Go clicked</code>. From <em>Signals</em>,
+            snap <code>send in adrenaline</code> under it.
+            <p class="why">&#129504; Pressing Go is like the dog barking.</p>
+        </li>
+        <li class="step" hidden>
+            Drag out <code>when ___ is ON</code> and pick <em>adrenaline</em>. From
+            <em>Cell parts</em>, snap <code>doorbell (receptor) turns ON</code> under it.
+            <p class="why">&#129504; Adrenaline can't go in, so it rings the doorbell instead.</p>
+        </li>
+        <li class="step" hidden>
+            <code>when doorbell (receptor) is ON</code> &rarr; <code>helper (G protein) turns ON</code>.
+            <p class="why">&#129504; The doorbell is stuck in the cell's skin, so it passes the news to a helper inside.</p>
+        </li>
+        <li class="step" hidden>
+            <code>when helper (G protein) is ON</code> &rarr; <code>make 10 messengers (cAMP)</code>.
+            <p class="why">&#129504; One helper makes LOTS of messengers. A small signal becomes a big message!</p>
+        </li>
+        <li class="step" hidden>
+            <code>when messengers (cAMP) is ON</code> &rarr; <code>on switch (kinase) turns ON</code>.
+        </li>
+        <li class="step" hidden>
+            <code>when on switch (kinase) is ON</code> &rarr; from <em>Cell actions</em>, snap
+            <code>cell will make the heart beat faster</code>. Add
+            <code>cell will release sugar for energy</code> too!
+            <p class="why">&#129504; Sugar gives you energy to run, and a fast heartbeat carries it around your body.</p>
+        </li>
+    </ol>
+    <div class="hint-buttons">
+        <button id="next-step" type="button">&#128161; Show next step</button>
+        <button id="hide-steps" type="button">Hide steps</button>
+    </div>
+
+    <h3>Press Go! &#128994;</h3>
+    <p>Watch each team member light up one after another, until the heart starts beating fast &#10084;&#65039;</p>
+
+    <h3>Stuck? &#128269;</h3>
+    <ul>
+        <li>Read the hint under the cell. It tells you where the message stopped.</li>
+        <li>Check that each <code>when ___ is ON</code> block has the right name picked.</li>
+        <li>Blocks must <strong>snap</strong> together. Drag the "when" block: do the others move with it?</li>
+    </ul>
+
+    <h3>Try this! &#11088;</h3>
+    <ol>
+        <li>Change 10 messengers to 30. What looks different?</li>
+        <li>From <em>Experiments</em>, add <code>&#128295; break doorbell (receptor)</code> under
+            <code>when Go clicked</code>. Does the heart still race? Why not?</li>
+        <li>From <em>Looks &amp; sounds</em>, add <code>&#128172; say</code> and
+            <code>&#128266; play sound</code> under <code>when on switch (kinase) is ON</code>.
+            Make the cell shout when it gets the message!</li>
+    </ol>
+
+    <h3>What you learned</h3>
+    <ul>
+        <li>Signals from outside a cell get passed inside by a chain of team members.</li>
+        <li>Each one turns ON the next one.</li>
+        <li>One small signal can turn into a BIG message.</li>
+    </ul>
+
+    <p class="did-you-know"><strong>Did you know?</strong> In real life, different cells do
+       different jobs. Heart cells make your heart beat faster, and liver cells release the
+       sugar. Here, one cell does both to keep things simple.</p>
+</section>
