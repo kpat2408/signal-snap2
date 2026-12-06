@@ -1,8 +1,8 @@
 # Signal Snap
 
-**By:** Kyna Patel and Pragathi Kasani-Akula (partners for the whole project)
+**By:** Kyna Patel and Pragathi Kasani-Akula
 
-**Video:** TODO: paste your YouTube link here (public or unlisted)
+**Video:** https://www.youtube.com/watch?v=MmNrlYt3rvE
 
 ## Summary
 

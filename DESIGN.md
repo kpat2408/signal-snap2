@@ -129,11 +129,10 @@ Mission 4 needs parts that are already working before Go is pressed (the lock si
 ## 4. Looking back
 
 **What we'd do differently:**
-- **Build it ourselves step by step from the start,** using AI to explain rather than to write whole files. We understood the code much better after asking for explanations and making changes ourselves than when it first arrived finished.
+- **Build it ourselves step by step from the start,**. In the future, we can be less dependent on AI. Similar to our psets, we can write all the code ourselves. Unlike our psets, if we run into debugging issues, we could turn towards AI.
 - **Test with real 10–12-year-olds early.** We rewrote all the text for that age group late in the project. Watching a real student would have shown us which words and steps confuse them.
-- **Develop in cs50.dev the whole time.** Running it on Windows caused setup problems: `flask` wasn't recognized until we used `py -m flask run`, and "Extract All" put the project in a folder inside a folder. We added Windows steps to the README so staff don't hit the same problems.
+- **Develop in cs50.dev the whole time.** Running it on Windows caused setup problems: `flask` wasn't recognized until we used `py -m flask run`, and "Extract All" put the project in a folder inside a folder. We added Windows steps to the README so staff don't hit the same problems.  Since one of us had a Mac and the other one had Windows, this also complicated things.
 - **Bundle Blockly with the project** instead of loading it from `unpkg.com`, so the app works without internet (useful in classrooms with poor connections).
-
 **What we'd add with more time:**
 - Logins and saved scripts (a `users` table and a `projects` table storing each script as JSON), so students can continue later and teachers can see progress.
 - The Science mode toggle, to show the real names (receptor, G protein, cAMP) once students are ready.
@@ -143,18 +142,17 @@ Mission 4 needs parts that are already working before Go is pressed (the lock si
 
 ## 5. AI disclosure
 
-**Tools:** we used only **Claude** (an AI assistant made by Anthropic), through the Claude app. We didn't use any other AI tools.
+**Tools:** we used only **Claude**. We didn't use any other AI tools.
 
-**What we used it for:** brainstorming project ideas, researching existing tools, planning a timeline, **writing the code**, writing and simplifying the student guides, debugging our Windows setup, adding explanatory comments, explaining the code to us, and drafting this README and DESIGN document.
+**What we used it for:** researching existing tools, planning a timeline, writing some code, simplifying the student guides, debugging our Windows setup, and drafting this README and DESIGN document.
 
 **Representative examples:**
 
-1. **Brainstorming, mostly rejected.** We asked for CS + biology project ideas that use AI. Claude suggested protein-structure tools (for example, an app that predicts where to attach a tag to a protein using AlphaFold data). We **rejected** these as too niche, asked for something less specialized but still biological, and ended up with our own idea: a Scratch-style app where students drag pathway parts to understand a biological process. We then asked whether tools like this already exist. Claude found Cell Collective, Netflux and StarLogo Nova, and we **used** that to define what's different about ours: none of them combine Scratch-style blocks, real pathway simulation and an animated cell for middle schoolers.
-2. **Code generation, used and then expanded.** We asked Claude to write the first week's build (a Flask app, Blockly blocks, the simulation engine and an animated Mission 1). We **used** it and ran it, and when we got stuck it walked us through running it on Windows. We then asked it to add four more missions, which led to the current structure (`missions.py`, `checker.py`, the multi-scenario checks). Finally, we asked it to simplify all the text for ages 10–12 and add more blocks, which added the `turns OFF`, `say`, `cell turns ___` and `play sound` blocks. <!-- TODO: describe any changes YOU made to the code, e.g. adding a new color or sound -->
-3. **Understanding the code, used to learn.** Because we're required to explain every part of the project, we asked Claude to explain each file in plain language and to add comments throughout. We **used** these to study the code, and then made our own small changes to check our understanding. <!-- TODO: name them -->
+1. **Brainstorming, mostly rejected.** We asked for CS + biology project ideas that use AI. Claude suggested protein-structure tools (for example, an app that predicts where to attach a tag to a protein using AlphaFold data). We **rejected** these as too niche and ended up with our own idea: a Scratch-style app where students drag pathway parts to understand a biological process. We then asked whether tools like this already exist.
+2. **Code generation, used and then expanded.** We asked Claude to write the first week's build (a Flask app, Blockly blocks, the simulation engine and an animated Mission 1). We **used** it and ran it, and when we got stuck it walked us through running it on Windows. We then asked it to add four more missions, which led to the current structure (`missions.py`, `checker.py`, the multi-scenario checks). Finally, we asked it to simplify all the text for ages 10–12 and add more blocks, which added the `turns OFF`, `say`, `cell turns ___` and `play sound` blocks. We thought that the program was not interactive enough so we manually added sounds and different block Experiments and Looks and Sounds. 
 
-**Substantially AI-generated parts:** almost all of the code (`app.py`, `missions.py`, `simulate.py`, `checker.py`, `test_simulate.py`, everything in `static/`, and `templates/mission.html`) and the student guides in `templates/guides/` were generated by Claude, based on our requests, decisions and feedback. Each of those files has an AI citation comment at the top. This README and DESIGN document were drafted with Claude and then edited by us.
+**AI-generated parts:** Code in (`app.py`, `missions.py`, `simulate.py`, `checker.py`, `test_simulate.py`, `static/`, and `templates/mission.html`) and the student guides in `templates/guides/` were partially generated by Claude, based on our requests, decisions and feedback. Each of those files has an AI citation comment at the top. This README and DESIGN document were drafted with Claude and then edited by us.
 
-**What we did:** the two of us came up with the idea together after brainstorming (see example 1), chose the audience (middle schoolers learning cell signaling), decided the direction (a Scratch-style app, broad rather than niche, ages 10–12, scientifically accurate), set the scope and what to leave out, asked for the features, ran and tested the app, and studied the code until we could explain it.
+**What we did:** The two of us came up with the idea together after brainstorming (see example 1), chose the audience (middle schoolers learning cell signaling), decided the direction (a Scratch-style app, broad rather than niche, ages 10–12, scientifically accurate), set the scope and what to leave out, asked for the features, ran and tested the app, and studied the code until we could explain it. We also made manual changes to the code itself which we explained earlier.
 
-**How we worked as partners:** we did the whole project together. We worked on all of the code collaboratively over **VS Code Live Share**, taking turns at the keyboard on each of our laptops, so both of us were involved in every file and every decision.
+**How we worked as partners:** we did the whole project together. We worked on all of the code collaboratively over **VS Code Live Share**, taking turns at the keyboard on each of our laptops, so both of us were involved in every file and every decision. We also used GitHub to store all of our file versions.
